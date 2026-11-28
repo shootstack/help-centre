@@ -22,7 +22,7 @@ package.json            # scripts: sync-academy, sync-app-help, lint, lint-guide
 ## App help catalog
 
 `npm run sync-app-help` writes every photographer page in `config/navigation/index.json` to
-`src/integrations/help-centre/helpCentreArticles.json` in diamond-app (found by id in the workspace `registry.json`, normally `projects/diamond-app`); commit
+`src/integrations/help-centre/helpCentreArticles.json` in diamond-app (found by id in the workspace `registry.json`, normally `teams/engineering/projects/diamond-app`); commit
 that file in diamond-app. Help-centre does not decide which articles each app page shows:
 diamond-app picks them by key in `helpCentreRoutes.js`.
 

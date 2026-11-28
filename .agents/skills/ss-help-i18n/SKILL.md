@@ -20,7 +20,7 @@ to diamond-translate.
 
 Tone, terminology, previews, target-language pages, and translation coverage.
 Tone and terminology: the `help-centre` surface of the Shootstack voice
-(`teams/marketing/brand/voice/surfaces/help-centre.md`), layered over the central voice.
+(`teams/marketing/projects/brand-voice/surfaces/help-centre.md`), layered over the central voice.
 Previews, target wording, and coverage: diamond-translate (`tools/translate/projects/help-centre/`). See the `help-translations` rule. The
 `ss-guides-article`, `ss-guides-architecture`, and `ss-voice-review` skills own page
 writing and structure.

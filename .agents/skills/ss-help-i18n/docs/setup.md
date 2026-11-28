@@ -45,7 +45,7 @@ nl/guides/projects/overview.mdx     # nl
 | `npm run lint-guides` | English voice and shape linter for photographer guides. |
 
 Tone and terminology are defined in the Shootstack voice
-(`teams/marketing/brand/voice/`); diamond-translate checks them and translated-page coverage.
+(`teams/marketing/projects/brand-voice/`); diamond-translate checks them and translated-page coverage.
 
 ## Adding a runtime language
 
@@ -62,4 +62,4 @@ Authorized rollout only — never a side effect of translation work.
 ## Related
 
 - [key-patterns.md](key-patterns.md) — what each page and label must look like.
-- diamond-translate (`tools/translate/AGENTS.md`) — translated pages and coverage. Wording and terminology: the Shootstack voice (`teams/marketing/brand/voice/`).
+- diamond-translate (`tools/translate/AGENTS.md`) — translated pages and coverage. Wording and terminology: the Shootstack voice (`teams/marketing/projects/brand-voice/`).

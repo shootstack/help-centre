@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Every photographer page should sound like the same person: a colleague who knows Shootstack, explaining it to a photographer over their shoulder. Clear, calm, and useful, as the core voice defines them. The writer knows the code, so their own sentences always make sense to them. This review hands the page to a reader who has only the tone guide and the page, then aligns the page with its siblings.
 
-The help-centre voice, `teams/marketing/brand/voice/surfaces/help-centre.md` in the Shootstack workspace, narrows the core voice (`voice.md`, `tone.md`, `mechanics.md`, and `naming.md` in the same folder) for the Help Center. It is the standard for this review and for writing.
+The help-centre voice, `teams/marketing/projects/brand-voice/surfaces/help-centre.md` in the Shootstack workspace, narrows the core voice (`voice.md`, `tone.md`, `mechanics.md`, and `naming.md` in the same folder) for the Help Center. It is the standard for this review and for writing.
 
 ## Inputs
 
@@ -27,7 +27,7 @@ Progress:
 
 ### 1. Read the tone guide
 
-Read `voice.md`, `tone.md`, `mechanics.md`, and `naming.md` in `teams/marketing/brand/voice/` first, then `surfaces/help-centre.md` in full, including "Flow between sentences and paragraphs". You triage against it; the reader reads with it. Review whole passages as well as individual lines, so an abrupt sentence or paragraph break is visible.
+Read `voice.md`, `tone.md`, `mechanics.md`, and `naming.md` in `teams/marketing/projects/brand-voice/` first, then `surfaces/help-centre.md` in full, including "Flow between sentences and paragraphs". You triage against it; the reader reads with it. Review whole passages as well as individual lines, so an abrupt sentence or paragraph break is visible.
 
 ### 2. Launch one fresh reader per page
 

@@ -9,7 +9,7 @@ paths:
 Photographer pages are read by a photographer, usually mid-task. Write for
 scanning, not for reading front to back. This file is the mechanics those
 pages follow. How a page sounds is defined in
-`teams/marketing/brand/voice/surfaces/help-centre.md` (from the Shootstack workspace root); run the `ss-voice-review` skill on every
+`teams/marketing/projects/brand-voice/surfaces/help-centre.md` (from the Shootstack workspace root); run the `ss-voice-review` skill on every
 page you write or rewrite. Tab-specific shapes live in `help-guides.md`,
 `help-academy.md`, and `help-troubleshooting.md`.
 

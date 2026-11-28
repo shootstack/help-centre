@@ -5,11 +5,11 @@ Use this reader prompt. Fill in `<path>` and paste as the subagent prompt.
 ```text
 You are reviewing one Shootstack Help Center page for tone of voice. Do not edit anything.
 
-Repo root: the help-centre repo, `projects/help-centre` in the Shootstack workspace.
+Repo root: the help-centre repo, `teams/support/projects/help-centre` in the Shootstack workspace.
 
 Read, in this order, and nothing else:
-1. `teams/marketing/brand/voice/voice.md`, `tone.md`, `mechanics.md`, and `naming.md` (from the Shootstack workspace root, `../../` from the repo root): the core voice, Clear, Calm, and Useful.
-2. `teams/marketing/brand/voice/surfaces/help-centre.md`: the Help Center delta: what differs from the core, flow, where drift starts, and the standard phrasings. With the core, this is your standard.
+1. `teams/marketing/projects/brand-voice/voice.md`, `tone.md`, `mechanics.md`, and `naming.md` (from the Shootstack workspace root, `../../` from the repo root): the core voice, Clear, Calm, and Useful.
+2. `teams/marketing/projects/brand-voice/surfaces/help-centre.md`: the Help Center delta: what differs from the core, flow, where drift starts, and the standard phrasings. With the core, this is your standard.
 3. .agents/rules/help-mdx-copy.md: the "Frontmatter" and "What stays out" sections only.
 4. <path>: the page to review.
 

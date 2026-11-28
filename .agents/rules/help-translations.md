@@ -8,7 +8,7 @@ alwaysApply: true
 # Translations
 
 Write English here. Follow the help-centre
-voice and translation rules (`teams/marketing/brand/voice/surfaces/help-centre.md`, `tools/translate/projects/help-centre/`)
+voice and translation rules (`teams/marketing/projects/brand-voice/surfaces/help-centre.md`, `tools/translate/projects/help-centre/`)
 layered over the central voice and the shared translation rules. Paths in
 backticks are from the Shootstack workspace root. Pages follow `help-centre.md`.
 
