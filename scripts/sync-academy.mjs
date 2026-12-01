@@ -15,7 +15,7 @@ const placeholderBody = `This is a placeholder Academy lesson. Replace the video
   Video placeholder
 </div>
 
-## What you will learn
+## What you'll learn
 
 - The topic this lesson covers
 - The main idea to take away

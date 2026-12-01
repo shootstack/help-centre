@@ -33,7 +33,7 @@ help-centre/
 ├── style.css, academy.css    # theme overrides and Academy media
 ├── home.css                  # home page layout
 ├── search.js                 # wires the home search button
-├── sidebar.js                # Settings title when that group has no pages; external-link footer
+├── sidebar.js                # external-link footer in the sidebar bottom section
 ├── locale.js                 # home-page language dropdown beside the navbar logo
 ├── academy/                  # video lessons, generated from snippets/academy-lessons.js
 ├── guides/                   # photographer guides, one folder per core feature
@@ -55,8 +55,7 @@ help-centre/
 │       │   └── maps/         # per-feature article briefs, e.g. projects.md
 │       ├── ss-guides-article/
 │       ├── ss-help-i18n/        # page keys, Mintlify language contract, i18n:audit report
-│       ├── ss-voice-review/     # reads the help-centre voice from teams/marketing/projects/brand-voice/
-│       └── mintlify*/        # vendored Mintlify skills
+│       └── ss-voice-review/     # reads the help-centre voice from teams/marketing/projects/brand-voice/
 └── .claude/, .cursor/        # generated rules and links for Claude Code and Cursor
 ```
 
@@ -69,7 +68,7 @@ help-centre/
   The catalog can also set `thumbnail`, `thumbnailDark`, and `preview` for lesson cards. The first lesson is a mock preview: a silent 12-second montage of existing demo screenshots in `assets/videos/academy/`, with an English caption track. Replace it with the recorded walkthrough when the Academy is ready.
 - Troubleshooting: one question per page. Keep Overview first, then group questions in the sidebar by the same topics and order as `troubleshooting/index.mdx`.
 - In-app Help drawer: run `npm run sync-app-help` after adding a photographer page or changing an English or translated title, description, or path. It writes English entries with a `translations` map of localized titles, descriptions, and URLs to `src/integrations/help-centre/helpCentreArticles.json` in diamond-app (found by id in the workspace `registry.json`, normally `teams/engineering/projects/diamond-app`), which you commit in diamond-app. Only translated pages in the language navigation are included. Which articles each app page shows is chosen in diamond-app's `helpCentreRoutes.js`; the drawer uses the app language and falls back to English when an article has no translation.
-- Tone of voice: Clear, Calm, Useful. The core voice (`voice.md`, `tone.md`, `mechanics.md`, then `naming.md` in `teams/marketing/projects/brand-voice/` in the Shootstack workspace) comes first; `surfaces/help-centre.md` there is the single definition of what differs here, with examples and the standard phrasings; `.agents/rules/help-mdx-copy.md` holds the copy mechanics (frontmatter, terminology, bold labels, what stays out). Translation goes through diamond-translate (`help-translations.md`). After writing any page, run the `ss-voice-review` skill. It has a fresh subagent read the page as a photographer, checks consistency with sibling articles, and applies rewrites.
+- Tone of voice: Clear, Calm, Useful. The core voice (`voice.md`, `tone.md`, `mechanics.md`, then `naming.md` in `teams/marketing/projects/brand-voice/` in the Shootstack workspace) comes first; `surfaces/help-centre.md` there is the single definition of what differs here, with examples and the standard phrasings; `.agents/rules/help-mdx-copy.md` holds the copy mechanics (frontmatter, terminology, bold labels, what stays out). Translation goes through the translate tool in `tools/translate` (`help-translations.md`). After writing any page, run the `ss-voice-review` skill. It has a fresh subagent read the page as a photographer, checks consistency with sibling articles, and applies rewrites.
 
 See `AGENTS.md` for terminology and `.agents/rules/` for per-layer conventions.
 
@@ -83,7 +82,7 @@ Each language starts with a visible home tab so `/`, `/nl`, `/de`, and `/fr`
 resolve to their home pages. Leave the logo URL unset so Mintlify returns to the
 current language's home page. Custom home pages show a language dropdown beside
 the navbar logo because they have no sidebar language picker. Add translated
-pages to the matching language entry; translation work belongs to diamond-translate.
+pages to the matching language entry; translation work belongs to the translate tool (`tools/translate`).
 
 Academy syncing uses English navigation. Academy lessons remain English while
 they are work in progress; localized home pages translate the preview text and

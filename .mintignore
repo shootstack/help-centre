@@ -2,10 +2,6 @@
 # .git, .github, .claude, .agents, .idea, .vscode, .cursor, .mintlify,
 # node_modules, README.md, LICENSE.md, CHANGELOG.md, CONTRIBUTING.md
 
-# Draft content
-drafts/
-*.draft.mdx
-
 # Agent rules and skills (not published pages); .claude/ and .agents/ are ignored by default
 .cursor/
 

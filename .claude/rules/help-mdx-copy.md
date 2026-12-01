@@ -9,52 +9,42 @@ paths:
 Photographer pages are read by a photographer, usually mid-task. Write for
 scanning, not for reading front to back. This file is the mechanics those
 pages follow. How a page sounds is defined in
-`teams/marketing/projects/brand-voice/surfaces/help-centre.md` (from the Shootstack workspace root); run the `ss-voice-review` skill on every
-page you write or rewrite. Tab-specific shapes live in `help-guides.md`,
-`help-academy.md`, and `help-troubleshooting.md`.
+`teams/marketing/projects/brand-voice/surfaces/help-centre.md` (from the Shootstack workspace root).
+Every page you write or rewrite gets a voice review: the person runs
+`/ss-voice-review`, or you apply the checks in
+`.agents/skills/ss-voice-review/SKILL.md` yourself. Tab-specific shapes live in
+`help-guides.md`, `help-academy.md`, and `help-troubleshooting.md`.
 
 ## Frontmatter
 
-- `title` is required. `description` is one sentence stating what the reader
-  can do afterwards; it is the sidebar tooltip and the search snippet. Write
-  the outcome in plain words, at most 20 words. No bold, no arrows, no click
-  path, no list of every section (`Send a client a link to one gallery, then
-  rename, copy, or delete that link.`).
+- `title` is required. `description` is the sidebar tooltip and the search
+  snippet: the outcome in at most 20 words. Wording is in the surface file.
 - `sidebarTitle` when the sidebar needs a shorter label (`Overview`, `Status`).
-- `mode: wide` only for grid pages (Academy overview); `mode: custom` only
-  for the home page.
+- `mode: wide` for Academy pages (`sync-academy` sets it); `mode: custom`
+  only for the home page.
 
-## Grammar and terminology
+## Terminology
 
-- Second person, present tense, active voice. `You` does the action;
-  `Shootstack` is the actor for system behavior (`Shootstack opens the project`).
-- American English. Sentence case for headings and titles. No emoji.
 - Diamond terms only: Gallery, Media folder, Project, Workspace, Contact,
   Photo, Favorites, Gallery share. Never album, collection, or client area.
 - UI labels in **bold**, copied verbatim from `diamond-app/public/locales/en`.
   Never paraphrase a button. Bold is for controls the reader clicks and the
   screen or dialog they are on. Not for statuses, toasts, or messages.
-- `npm run lint-guides` rejects filler (`in order to`), editorializing
-  (`simply`, `just`), marketing words, `the user`, non-Diamond terms, and
-  arrow chains. Everything else about wording is in `help-centre.md`.
 
 ## What stays out
 
-Research returns every string the UI can show. Most of it is reference, not
-content. Leave out:
+What to leave out and when to quote UI text are the **Quoting the interface**
+and **Limits** rows in
+`teams/marketing/projects/brand-voice/surfaces/help-centre.md` (from the
+workspace root). State a limit and what to do
+instead, not the error string: `You can copy up to 500 photos at a time. For a
+bigger set, copy it in a few rounds.`
 
-- Success toasts (`Folder deleted successfully`) and transient statuses
-  (`Pending`, `Uploading`, `Finished`).
-- Button labels that change state (`the button now reads **Sorted by Name**`).
-- Empty-state copy, unless the reader must click something in it.
-- Verbatim error strings. State the limit and what to do instead:
-  `You can copy up to 500 photos at a time. For a bigger set, copy it in a
-  few rounds.`
-- Field validation (name length, allowed characters). Nobody plans a shoot
-  around a 64-character name. Limits worth a `<Note>` are counts, sizes, and
-  quotas.
+## Lint
 
-Quote UI text only when the reader must recognize it on screen to continue.
+`npm run lint-guides` checks banned words, components, links, TODOs, and
+descriptions for `guides/` only. Pages in `troubleshooting/` and `academy/`
+rely on this rule.
 
 ## Components
 
@@ -68,8 +58,9 @@ Quote UI text only when the reader must recognize it on screen to continue.
 | Troubleshooting causes and fixes | Visible `##` headings with short answer paragraphs |
 | Screenshot | `<Frame>` with a light `<img className="block dark:hidden">` and a dark `<img className="hidden dark:block">` |
 
-Do not use `<Info>`, `<Check>`, `<Tabs>`, `<CodeGroup>`, `<Expandable>`, or
-API components. No code blocks in customer articles.
+Do not use `<Info>`, `<Check>`, `<Tabs>`, `<CodeGroup>`, `<Expandable>`,
+`<Accordion>`, `<AccordionGroup>`, or API components. No code blocks in
+customer articles.
 
 ## Links and images
 

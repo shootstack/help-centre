@@ -5,8 +5,9 @@
 - This is a documentation site built on [Mintlify](https://mintlify.com)
 - Pages are MDX files with YAML frontmatter
 - `docs.json` is the Mintlify entry shell. Site settings live in `config/` (`branding.json`, `site.json`, `navigation/`). Favicon, logo, icons, and screenshots live in `assets/`
-- The Help Center serves photographers, with three root tabs in `config/navigation/index.json`: Academy (video lessons), Guides (step-by-step guides), and Troubleshooting (question-and-answer articles). Guides lists Introduction as a single page, then one collapsible sidebar `group` per core feature (Projects, Media folders, ...) with an Overview article first; pages live in `guides/<section>/`. Plan a section with the `ss-guides-architecture` skill and write each article with the `ss-guides-article` skill (both in `.agents/skills/`, linked into `.claude/skills/` and `.agents/skills/`). Add Troubleshooting articles to that tab's `pages` list. Add or change an Academy lesson in `snippets/academy-lessons.js`, run `npm run sync-academy`, then write the lesson body. Do not hand-edit the Academy overview list, sidebar times, or Academy page order.
-- The diamond-app Help drawer reads a catalog of every photographer article. Run `npm run sync-app-help` after adding a page or changing a title, description, or path; it writes `src/integrations/help-centre/helpCentreArticles.json` in diamond-app (found by id in the workspace `registry.json`, normally `teams/engineering/projects/diamond-app`). Which articles each app path shows is picked in diamond-app's `src/integrations/help-centre/helpCentreRoutes.js`, not here.
+- The Help Center serves photographers, with root tabs in the English entry of `navigation.languages` in `config/navigation/index.json` (after the Home tab): Academy (video lessons), Guides (step-by-step guides), and Troubleshooting (question-and-answer articles). Guides lists Introduction as a single page, then one collapsible sidebar `group` per core feature (Projects, Media folders, ...) with an Overview article first; pages live in `guides/<section>/`. Plan a section with the `ss-guides-architecture` skill and write each article with the `ss-guides-article` skill (both in `.agents/skills/`). Add Troubleshooting articles to that tab's `pages` list. Add or change an Academy lesson in `snippets/academy-lessons.js`, run `npm run sync-academy`, then write the lesson body. Do not hand-edit the Academy overview list, sidebar times, or Academy page order.
+- The diamond-app Help drawer reads a catalog of every photographer article. Run `npm run sync-app-help` after adding a page or changing a title, description, or path; it writes `src/integrations/help-centre/helpCentreArticles.json` in diamond-app (found by id in the workspace `registry.json`, normally `teams/engineering/projects/diamond-app`). Which articles each app path shows is picked in diamond-app's `src/integrations/help-centre/helpCentreRoutes.js`, not here. Renaming or removing a page drops its key, so update `helpCentreRoutes.js` in diamond-app (engineering's repo) when a picked article goes away. Commit the generated JSON in diamond-app. `--check` only warns and skips when diamond-app is not checked out.
+- Scripts that write files support `--check` (wired into `npm run validate`) and rewrite only between paired `{/* name:start */}` and `{/* name:end */}` markers. No runtime dependencies: the site is built by the global `mint` CLI.
 - Layer conventions live in `.agents/rules/`; the "Agent setup" section at the end of this file lists each rule with its globs. Match the local layer pattern before inventing structure. When you add a top-level folder, script, rule, or skill, update the file layout in `README.md` in the same change.
 - Run `npm run dev` (port **3333**) to preview
 - Run `npm run validate` and `npm run broken-links` before committing
@@ -18,7 +19,7 @@ The reader is a photographer, usually mid-task. These files own the writing, and
 - Tone of voice (Clear, Calm, Useful): the Shootstack voice in `teams/marketing/projects/brand-voice/` from the workspace root (`../../../../teams/marketing/projects/brand-voice/` from here). Read the core in order, `voice.md`, `tone.md`, `mechanics.md`, then `naming.md`, then the help-centre surface, `surfaces/help-centre.md`, owned by support. The surface is the single definition of what differs here, with examples and the standard phrasings every article reuses; pages for a client follow its "When the reader is a client" section.
 - Copy mechanics (frontmatter, Diamond terminology, bold UI labels, what stays out, components, links): `.agents/rules/help-mdx-copy.md`.
 - Page shape per tab: `help-guides.md`, `help-academy.md`, `help-troubleshooting.md`.
-- Translation: English is written here. Target languages go through diamond-translate in `tools/translate` — see `help-translations.md`. Page keys, the Mintlify language contract, and `npm run i18n:audit` are the `ss-help-i18n` skill.
+- Translation: see `.agents/rules/help-translations.md`.
 
 Run the `ss-voice-review` skill on every page you write or rewrite.
 
@@ -35,35 +36,22 @@ Generated by `../../../../tools/agent-kit/agent-sync.mjs` from `.agents/`. Edit 
 
 ### Translations
 
-Write English here. Follow the help-centre
-voice and translation rules (`teams/marketing/projects/brand-voice/surfaces/help-centre.md`, `tools/translate/projects/help-centre/`)
-layered over the central voice and the shared translation rules. Paths in
-backticks are from the Shootstack workspace root. Pages follow `help-centre.md`.
+Paths in backticks are from the Shootstack workspace root.
 
-Page keys, navigation, the Mintlify language contract, and `npm run i18n:audit`
-are the [`ss-help-i18n` skill](.agents/skills/ss-help-i18n/SKILL.md).
-
-Do not write Dutch, German, French, or any later language pages, navigation, or
-snippets in this repo. help-centre has no languages configured yet. Bold UI
-labels in a translation come from diamond-app for that language,
-not from a paraphrase written here.
-
-Previews, translated pages, and coverage are
-diamond-translate (`tools/translate/AGENTS.md`). When a change adds,
-changes, moves, or removes English pages, end with a
-`Handoff: copy` block (format in `tools/translate/AGENTS.md`).
+- Write English here. The `nl/`, `de/` and `fr/` pages, their navigation entries, and `snippets/home-content-<lng>.jsx` are applied from `tools/translate`. Never edit them in this repo, not even to fix a typo.
+- Bold UI labels in a translation come from diamond-app's locale for that language, not from a paraphrase written here.
+- When a change adds, changes, moves, or removes English pages, end with a `Handoff: copy` block (format in `tools/translate/AGENTS.md`).
+- Page keys, bold-label sources, adding a language, and `npm run i18n:audit` are the [`ss-help-i18n` skill](.agents/skills/ss-help-i18n/SKILL.md).
 
 ### Scoped rules
 
 Cursor and Claude Code load these on their own. In Codex, read the rule before working on matching files.
 
-- `academy/**/*.mdx`, `snippets/academy-lessons.js`, `snippets/academy-grid.jsx`, `scripts/sync-academy.mjs`, `academy.css`: [`help-academy`](.agents/rules/help-academy.md). Academy tab conventions: the lesson catalog in snippets/academy-lessons.js is the source of truth; pages, sidebar tags, and navigation are generated
+- `academy/**/*.mdx`, `snippets/academy-lessons.js`, `snippets/academy-grid.jsx`, `snippets/academy-video.jsx`, `scripts/sync-academy.mjs`, `academy.css`: [`help-academy`](.agents/rules/help-academy.md). Academy tab conventions: the lesson catalog in snippets/academy-lessons.js is the source of truth; pages, sidebar tags, and navigation are generated
 - `assets/**/*`: [`help-assets-images`](.agents/rules/help-assets-images.md). Static asset conventions for help-centre/assets/: brand files, Hugeicons, and article screenshots
 - `docs.json`, `config/**/*.json`, `.mintignore`: [`help-config`](.agents/rules/help-config.md). Site configuration conventions: docs.json is a thin shell that $refs config/ for branding, site settings, and navigation
-- `drafts/**/*`, `**/*.draft.mdx`: [`help-drafts`](.agents/rules/help-drafts.md). Unpublished page conventions for help-centre/drafts/ and *.draft.mdx: Mintlify ignores these until a page is ready
 - `guides/**/*.mdx`, `.agents/skills/ss-guides-architecture/maps/*.md`: [`help-guides`](.agents/rules/help-guides.md). Guides tab conventions: one collapsible sidebar group per core feature, Overview first, step-by-step task articles
-- `index.mdx`, `home.css`, `style.css`, `academy.css`, `search.js`, `snippets/home-content.jsx`, `snippets/home-academy.jsx`, `snippets/home-guide-grid.jsx`: [`help-home-theme`](.agents/rules/help-home-theme.md). Home page and theme override conventions: index.mdx custom layout, root CSS overrides, and search.js entry hooks
+- `index.mdx`, `home.css`, `style.css`, `academy.css`, `search.js`, `sidebar.js`, `snippets/home-content*.jsx`, `locale.js`, `snippets/home-academy.jsx`, `snippets/home-guide-grid.jsx`: [`help-home-theme`](.agents/rules/help-home-theme.md). Home page and theme override conventions: index.mdx custom layout, root CSS overrides, and search.js, sidebar.js and locale.js entry hooks
 - `**/*.mdx`: [`help-mdx-copy`](.agents/rules/help-mdx-copy.md). Copy mechanics for every MDX page in help-centre: frontmatter, terminology, bold labels, what stays out, components, links. Tone of voice is the help-centre surface in the Shootstack voice (teams/marketing/projects/brand-voice/surfaces/h...
-- `snippets/**/*`, `scripts/**/*.mjs`, `package.json`: [`help-snippets-scripts`](.agents/rules/help-snippets-scripts.md). Reusable snippet and maintenance script conventions for help-centre/snippets/ and help-centre/scripts/
 - `troubleshooting/**/*.mdx`: [`help-troubleshooting`](.agents/rules/help-troubleshooting.md). Troubleshooting tab conventions: one question per article, answered directly, linking to the Guides steps
 <!-- agent-sync:end -->

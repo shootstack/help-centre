@@ -2,7 +2,7 @@
 
 Write one map in this skill. The `ss-guides-article` skill reads it as its brief. Write it to `maps/<section>.md`.
 
-The "UI strings" block is a spelling reference so the writer copies labels verbatim. It is not a list of things the article must mention; toasts, statuses, and error strings belong there for accuracy but stay out of the article.
+A map holds the brief only. Reports, approvals, and screenshot to-dos go in the pull request. Exact labels and source paths come from the writer's own research, not from the map.
 
 ```markdown
 # <Section UI label>: Guides article map
@@ -11,22 +11,21 @@ Group: <Section UI label>            (as shown in the app, plural)
 Slug: guides/<section>/        (kebab-case of the UI label)
 Sources reviewed: <date>, diamond-app <short commit>, diamond-server <short commit>
 
+## Scope and article decisions
+<Optional: what the group covers, what it leaves to other groups, and why the articles split this way>
+
 ## Articles (sidebar order)
 
 ### 1. <Title>
 - File: guides/<section>/<slug>.mdx
 - sidebarTitle: Overview
-- description: <one sentence, at most 20 words, the outcome in a photographer's words; no bold, arrows, or click path: see help-mdx-copy.md Frontmatter>
 - Reader goal: <one sentence>
 - H2 outline:
   - <H2>
   - <H2>
-- UI strings (spelling reference, verbatim): **New**, **Create project**, ...
 - Limits to mention: <number + exact message> or "none"   (counts, sizes, quotas a photographer can hit in normal use; field validation such as name length, and workspace-wide safety caps, go under Do not document)
-- Cross-links: <other sections this article names but does not document>
-- Sources:
-  - <path>
-  - <path>
+- Writer notes: <optional: entry point, defaults, and what to leave out of this article>
+- Cross-links: <root-relative paths of other articles this one names but does not document>
 
 ### 2. <Title>
 (same fields)
